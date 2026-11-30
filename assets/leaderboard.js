@@ -3,15 +3,15 @@
     const list = document.getElementById('leaderboardList');
     const time = document.getElementById('leaderboardTime');
     if (!list || !time) return;
-    // Simulation only. V79 changes within 91–99%; LLWIN and other gateways stay at or below 84%.
+    // Simulation only. SHBET changes within 91–99%; LLWIN and other gateways stay at or below 84%.
     const names = [
-        'V79', 'OPEN88', 'MM88', 'GC88', 'FLY88', 'SC88',
-        'ON68', 'CM88', 'SHBET', 'LLWIN', 'QH88', 'MB66', '8DAY',
+        'SHBET', 'OPEN88', 'MM88', 'GC88', 'FLY88', 'SC88',
+        'ON68', 'CM88', 'V79', 'LLWIN', 'QH88', 'MB66', '8DAY',
         '78WIN', 'XX88', 'RR88', 'U888', 'NEW88', '789BET',
         'C168', 'UU88', 'J88', 'ABC8', '88CLB', 'GG88', 'TT88', 'QQ88'
     ];
     const initialRates = names.map((name, index) => {
-        if (name === 'V79') return 99;
+        if (name === 'SHBET') return 99;
         if (name === 'LLWIN') return 72;
         return Math.max(55, 84 - Math.floor(index * 1.5));
     });
@@ -55,8 +55,8 @@
     let highlightTimer;
     function update() {
         if (document.hidden) return;
-        // Update V79 and 2–4 candidates within their separate rate limits.
-        const leader = entries.find(entry => entry.name === 'V79');
+        // Cập nhật SHBET và 2–4 cổng ứng viên trong giới hạn riêng.
+        const leader = entries.find(entry => entry.name === 'SHBET');
         const llwin = entries.find(entry => entry.name === 'LLWIN');
         const candidates = entries.filter(entry => entry !== leader && entry !== llwin);
         for (let i = candidates.length - 1; i > 0; i--) {
