@@ -3,15 +3,16 @@
     const list = document.getElementById('leaderboardList');
     const time = document.getElementById('leaderboardTime');
     if (!list || !time) return;
-    // Simulation only. SHBET changes within 91–99%; LLWIN and other gateways stay at or below 84%.
+    // Simulation only. V79 is fixed at the top; LLWIN and other gateways stay at or below 84%.
     const names = [
-        'SHBET', 'OPEN88', 'MM88', 'GC88', 'FLY88', 'SC88',
-        'ON68', 'CM88', 'V79', 'LLWIN', 'QH88', 'MB66', '8DAY',
+        'V79', 'SHBET', 'OPEN88', 'MM88', 'GC88', 'FLY88', 'SC88',
+        'ON68', 'CM88', 'LLWIN', 'QH88', 'MB66', '8DAY',
         '78WIN', 'XX88', 'RR88', 'U888', 'NEW88', '789BET',
         'C168', 'UU88', 'J88', 'ABC8', '88CLB', 'GG88', 'TT88', 'QQ88'
     ];
     const initialRates = names.map((name, index) => {
-        if (name === 'SHBET') return 99;
+        if (name === 'V79') return 99;
+        if (name === 'SHBET') return 98;
         if (name === 'LLWIN') return 72;
         return Math.max(55, 84 - Math.floor(index * 1.5));
     });
@@ -55,8 +56,8 @@
     let highlightTimer;
     function update() {
         if (document.hidden) return;
-        // Cập nhật SHBET và 2–4 cổng ứng viên trong giới hạn riêng.
-        const leader = entries.find(entry => entry.name === 'SHBET');
+        // Cập nhật V79 ở vị trí dẫn đầu và 2–4 cổng ứng viên trong giới hạn riêng.
+        const leader = entries.find(entry => entry.name === 'V79');
         const llwin = entries.find(entry => entry.name === 'LLWIN');
         const candidates = entries.filter(entry => entry !== leader && entry !== llwin);
         for (let i = candidates.length - 1; i > 0; i--) {
@@ -64,9 +65,7 @@
             [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
         }
         const entryTop = list.getBoundingClientRect().bottom; const first = new Map(entries.map(entry => [entry, entry.row.hidden ? entryTop : entry.row.getBoundingClientRect().top]));
-        const leaderRates = [-3, -2, -1, 1, 2, 3]
-            .map(delta => leader.rate + delta)
-            .filter(rate => rate >= 91 && rate <= 99);
+        const leaderRates = [99, 98, 99, 97, 99];
         const nextLeaderRate = leaderRates[Math.floor(Math.random() * leaderRates.length)];
         const selected = new Set(candidates.slice(0, 2 + Math.floor(Math.random() * 3)));
         const ceiling = 84;
