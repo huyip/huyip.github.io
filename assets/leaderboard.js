@@ -11,8 +11,8 @@
         'C168', 'UU88', 'J88', 'ABC8', '88CLB', 'GG88', 'TT88', 'QQ88'
     ];
     const initialRates = names.map((name, index) => {
-        if (name === 'V79') return 99;
-        if (name === 'SHBET') return 98;
+        if (name === 'V79') return 100;
+        if (name === 'SHBET') return 99;
         if (name === 'LLWIN') return 72;
         return Math.max(55, 84 - Math.floor(index * 1.5));
     });
@@ -65,7 +65,7 @@
             [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
         }
         const entryTop = list.getBoundingClientRect().bottom; const first = new Map(entries.map(entry => [entry, entry.row.hidden ? entryTop : entry.row.getBoundingClientRect().top]));
-        const leaderRates = [99, 98, 99, 97, 99];
+        const leaderRates = [100];
         const nextLeaderRate = leaderRates[Math.floor(Math.random() * leaderRates.length)];
         const selected = new Set(candidates.slice(0, 2 + Math.floor(Math.random() * 3)));
         const ceiling = 84;

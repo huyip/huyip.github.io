@@ -309,7 +309,7 @@
 
             <div class="game-meta">
                 <span data-target-date>--/--/----</span>
-                <span>Tỷ lệ mô phỏng <b>84%</b></span>
+                <span>Tỷ lệ mô phỏng <b>100%</b></span>
                 <span>Khung giờ <strong data-target-window>--:--–--:--</strong></span>
             </div>
 
@@ -1114,6 +1114,7 @@ const selectedGame = document.getElementById("selectedGame");
     }
     function updateRates(animate) {
         const nextRates = entries.map(({ row, value }) => {
+            if (row.dataset.game === "2-V79") return 100;
             const preferred = row.dataset.game === "1-SHBET";
             return randomRate(preferred ? 91 : 30, preferred ? 99 : 84,
                 Number.parseInt(value.textContent, 10));
